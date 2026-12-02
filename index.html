@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="하승집의 로봇 제어·임베디드 시스템·강화학습 프로젝트 포트폴리오">
+  <title>하승집 | 엔지니어링 포트폴리오</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="toolbar" aria-label="문서 도구">
+    <a href="#cover">하승집 · Portfolio</a>
+    <span class="keyboard-hint">Space / → 다음 · ← 이전 · Shift+Space 이전</span>
+    <button type="button" id="start-presentation">전체화면 발표</button>
+    <button type="button" onclick="window.print()">PDF 저장 / 인쇄</button>
+  </nav>
+  <div class="presentation-controls" role="group" aria-label="발표 제어" hidden>
+    <button type="button" id="previous-slide" aria-label="이전 페이지">이전</button>
+    <span id="presentation-position" aria-live="polite"></span>
+    <button type="button" id="next-slide" aria-label="다음 페이지">다음</button>
+    <button type="button" id="exit-presentation">종료 (Esc)</button>
+  </div>
+  <main>
+    <!-- 01. 표지: 지원 문구는 지원처에 맞게 이곳에서 수정합니다. -->
+    <section class="page cover" id="cover" aria-labelledby="cover-title">
+      <div class="intro">
+        <p class="eyebrow">ENGINEERING PORTFOLIO</p>
+        <h1 id="cover-title">하드웨어를 이해하는<br>로봇 제어 엔지니어</h1>
+        <p class="subtitle">제조 피지컬 AI 구현 및 분석 연구 인턴 지원자 [하승집]</p>
+        <p class="tech">Robot Control / Embedded System / Resource Optimization / MLP / RL Controller / ROS</p>
+        <a class="github" href="https://github.com/joshuaha0702"><img src="assets/images/github-icon.png" alt="">github.com/joshuaha0702</a>
+      </div>
+      <footer class="page-footer"><span>하승집 · Engineering Portfolio</span><span>01 / 25</span></footer>
+    </section>
+
+    <!-- 02. 소개 / 기술 역량 -->
+    <section class="page profile" id="profile" aria-labelledby="profile-title">
+      <header class="page-header"><p class="eyebrow">About Me &amp; Tech Stack</p><h2 id="profile-title">시뮬레이션에서 실제 장치까지 이어지는 구현 경험</h2></header>
+      <div class="content columns top">
+        <div>
+          <h3>Profile</h3>
+          <ul>
+            <li>서울과학기술대학교 전기정보공학부 재학 중<br><span class="tech">2021.03 ~</span></li>
+            <li>관심 분야: 휴머노이드 로봇 제어, 임베디드 시스템, 강화학습, 최적 제어(Optimal Control)</li>
+          </ul>
+          <div class="profile-strengths">
+            <h3>프로젝트로 쌓은 역량</h3>
+            <ul class="compact">
+              <li><strong>시뮬레이션과 실차 연결</strong><br>센서·차량 제약을 학습 데이터에 반영하고 실차에서 검증</li>
+              <li><strong>제어 알고리즘의 실물 구현</strong><br>역진자 Swing-up·LQR 제어와 장치 튜닝</li>
+              <li><strong>하드웨어 제약을 고려한 설계</strong><br>FPGA 연산 유닛 재사용 구조 설계·Verilog 구현</li>
+            </ul>
+          </div>
+        </div>
+        <div class="stack compact">
+          <div><h3>Tech Stack</h3><h4>Languages</h4>
+            <ul>
+              <li>C / C++: [상] · 포인터 활용, 알고리즘 로직 구현</li>
+              <li>Verilog: [상] · Recursive 아키텍처 설계 및 리소스 최적화</li>
+              <li>MATLAB: [상] · LQR 제어기 설계, 상보 필터 캘리브레이션 시뮬레이션</li>
+              <li>Python: [상]</li>
+            </ul>
+          </div>
+          <div><h4>Engineering &amp; Tools</h4>
+            <ul>
+              <li>Linux: Ubuntu 환경, 터미널 기반 개발</li>
+              <li>Hardware: FPGA(Xilinx), Arduino(AVR), MCU 보드 제어</li>
+              <li>Robot: ROS 2, Motor Control Logic</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · Profile</span><span>02 / 25</span></footer>
+    </section>
+
+    <!-- 03–06. F1Tenth: 센서 표현·실차 조건·모델 개선 -->
+    <section class="page f1-visual" id="f1tenth-overview" aria-labelledby="f1-title">
+      <header class="page-header"><p class="eyebrow">Project 1</p><h2 id="f1-title">F1Tenth · 시뮬레이션에서 실차까지</h2></header>
+      <div class="content"><p class="section-label">LiDAR 기반 모방학습 자율주행</p>
+<div class="columns wide-image"><div class="stack">
+<h3>데이터 생성부터<br>실차 검증까지 직접 수행</h3>
+<p>센서 표현 · 차량 제약 · 트랙 형상을<br>학습 환경에 반영</p>
+<p class="tech">ROS 2 / Docker / Python / GRU<br>모델 경량화 43.1 → 4.7 MB · 경량화 후에도 주행 유지</p>
+</div><figure><img src="assets/images/f1tenth-simulation.png" alt="Gazebo에서 학습용 주행 데이터를 생성하는 차량과 트랙"><figcaption>시뮬레이션 주행 데이터 생성</figcaption></figure></div>
+<ol class="flow" aria-label="개발 흐름"><li>데이터 생성</li><li class="arrow" aria-hidden="true">→</li><li>모방학습</li><li class="arrow" aria-hidden="true">→</li><li>ROS 2 추론</li><li class="arrow" aria-hidden="true">→</li><li>실차 검증</li></ol>
+
+      </div>
+      <footer class="page-footer"><span>하승집 · F1Tenth</span><span>03 / 25</span></footer>
+    </section>
+
+    <section class="page f1-visual" id="f1tenth-system" aria-labelledby="f1-system-title">
+      <header class="page-header"><p class="eyebrow">Project 1</p><h2 id="f1-system-title">앞차가 LiDAR에 잡히도록 차량 형상 수정</h2></header>
+      <div class="content"><p class="section-label">Sim-to-Real 준비 · 시뮬레이션 센서 표현 개선</p>
+<div class="lidar-side" role="img" aria-label="측면 개념도. LiDAR 높이가 차체보다 높아 빔이 지나가며, 후면 판을 추가하면 빔과 만납니다.">
+<span class="side-caption">측면 개념도</span>
+<div class="side-ego"><span>LiDAR</span></div><div class="side-ray"></div>
+<div class="side-leader"></div><div class="side-plate"><span>추가한 후면 판</span></div>
+<span class="side-note">낮은 차체 위로 지나가던 스캔이 판과 교차</span>
+</div>
+<div class="lidar-pair">
+<figure><div class="lidar-crop before"><img src="assets/images/f1tenth-lidar-reflector-analysis.png" alt="판 추가 전, 앞차의 작은 부분에만 빔이 검출되는 분석 도식"></div><figcaption>개선 전 · 앞차를 나타내는 빔 부족</figcaption></figure>
+<figure><div class="lidar-crop after"><img src="assets/images/f1tenth-lidar-reflector-analysis.png" alt="판 추가 후, 후면의 넓은 영역에 빔이 검출되는 분석 도식"></div><figcaption>개선 후 · 후면 판으로 감지 영역 확보</figcaption></figure>
+</div>
+<p class="visual-takeaway">RViz에서 발견 → 원본 약 4~6빔 확인 → 차량 형상 수정 후 데이터 재생성</p>
+<p class="visual-source">제공 분석 도식 · 표시된 빔 수와 거리는 그림의 비교 조건에 해당</p>
+
+      </div>
+      <footer class="page-footer"><span>하승집 · F1Tenth</span><span>04 / 25</span></footer>
+    </section>
+
+    <section class="page f1-visual" id="f1tenth-implementation" aria-labelledby="f1-implementation-title">
+      <header class="page-header"><p class="eyebrow">Project 1</p><h2 id="f1-implementation-title">실차의 조향 범위와 급한 코너를 학습에 반영</h2></header>
+      <div class="content"><p class="section-label">Sim-to-Real · 차량 제약과 실제 트랙</p>
+<div class="real-visual">
+<div class="steer-summary"><h3>조향 한계 보정</h3><p class="big-value">±0.28 <small>rad</small></p><p>실차 odom 보정 중 범위 차이 발견<br>조향 한계·비대칭을 시뮬레이션에 반영</p><p class="tech">보정 단독으로 큰 주행 차이는 체감하지 못함</p></div>
+<div class="curvature-chart"><h3>측정된 최대 곡률 범위 <span class="tech">(m⁻¹)</span></h3>
+<div class="range-row"><span>학습 맵 75개</span><div class="range-track"><i style="left:7.25%;width:6.75%"></i></div><strong>0.29~0.56</strong></div>
+<div class="range-row"><span>실제 맵 5개</span><div class="range-track"><i style="left:41.675%;width:56.75%"></i></div><strong>1.667~3.937</strong></div>
+<div class="range-axis"><span>0</span><span>2</span><span>4</span></div>
+<p class="tech">각 맵의 최대 곡률 비교 · 실제 맵의 최솟값도 학습 맵 최댓값의 약 3배</p>
+</div></div>
+<ol class="flow" aria-label="실제 트랙 반영"><li>실제 트랙 SLAM</li><li class="arrow" aria-hidden="true">→</li><li>시뮬레이션 맵 추가</li><li class="arrow" aria-hidden="true">→</li><li>주행 데이터 생성·학습</li></ol>
+
+      </div>
+      <footer class="page-footer"><span>하승집 · F1Tenth</span><span>05 / 25</span></footer>
+    </section>
+
+    <section class="page f1-visual" id="f1tenth-results" aria-labelledby="f1-results-title">
+      <header class="page-header"><p class="eyebrow">Project 1</p><h2 id="f1-results-title">모델 개선과 실차 추월 결과</h2></header>
+      <div class="content">
+        <p class="section-label">단일층 MLP → 시계열 정보 반영(GRU) → 입출력 정규화</p>
+        <div class="f1-test-layout">
+          <div class="f1-test-data">
+            <table class="f1-test-table" aria-label="모델별 5회 실차 주행의 추월 결과 비교">
+              <thead><tr><th scope="col">지표</th><th scope="col">MLP</th><th scope="col">P09<small>GRU</small></th><th scope="col" class="norm-column">norm<small>정규화 GRU</small></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">추월 시도</th><td>5</td><td>41</td><td class="norm-column">49</td></tr>
+                <tr><th scope="row">클린 성공</th><td>2</td><td>29</td><td class="norm-column">38</td></tr>
+                <tr class="success-row"><th scope="row">엄격 성공률</th><td>40.0%</td><td>70.7%</td><td class="norm-column">77.6%</td></tr>
+                <tr><th scope="row">전체 충돌</th><td>3</td><td>11</td><td class="norm-column">11</td></tr>
+                <tr><th scope="row">역주행</th><td>13</td><td>5</td><td class="norm-column">0</td></tr>
+              </tbody>
+            </table>
+            <p class="f1-test-detail">충돌 동반 포함 성공률: MLP 60.0% · P09 75.6% · norm 93.9%</p>
+          </div>
+          <figure class="f1-test-video">
+            <video controls autoplay muted loop playsinline preload="metadata" poster="assets/images/f1tenth-norm-gru-poster.jpg" aria-label="정규화 GRU 모델의 실제 추월 장면, 원본 영상 14초부터 24초까지">
+              <source src="assets/videos/f1tenth-norm-gru-14-24s.mp4" type="video/mp4">
+              영상을 재생하려면 <a href="assets/videos/f1tenth-norm-gru-14-24s.mp4">실차 추월 영상</a>을 열어주세요.
+            </video>
+            <figcaption>정규화 GRU · 실제 추월 장면 (10초)</figcaption>
+          </figure>
+        </div>
+        <p class="f1-test-takeaway">정규화 GRU: <strong>49회 시도 중 38회 클린 추월 성공</strong> · 역주행 0회</p>
+        <div class="f1-test-notes">
+          <p>모델별 5회 주행 · 등속 대상 차량 50랩 기준. 실제 대상 차량: P09 50랩, norm 49랩(실수), MLP 49랩(배터리 소진).</p>
+          <p>엄격 성공률 = 클린 성공 ÷ 추월 시도. 충돌 동반 포함 성공률 = (클린 성공 + 충돌 동반 성공) ÷ 추월 시도.</p>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · F1Tenth</span><span>06 / 25</span></footer>
+    </section>
+
+    <!-- 07–09. 카트형 역진자 -->
+
+    <section class="page pend-visual" id="pendulum-overview" aria-labelledby="pendulum-overview-title">
+      <header class="page-header"><p class="eyebrow">Project 2</p><h2 id="pendulum-overview-title">카트형 역진자 · 짧은 레일에서 막대 세우기</h2></header>
+      <div class="content"><p class="section-label">메카트로닉스 수업 팀 프로젝트 · 실물 제어</p>
+<div class="pend-intro"><div><h3>제한된 이동 거리 안에서<br>초기 에너지를 확보하는 방법</h3><p>카트를 코사인파처럼 왕복시키는<br>Pump-up을 제안했습니다.</p><p class="tech">팀 공동 관찰·원인 분석·코드 수정·튜닝<br>C / 엔코더 / 에너지 기반 제어 / LQR</p></div>
+<figure class="pend-real-video">
+<video controls autoplay muted loop playsinline preload="metadata" poster="assets/images/pendulum-real-poster.jpg" aria-label="카트형 역진자 실제 제어 영상, 원본 0초부터 20초까지">
+<source src="assets/videos/pendulum-real-0-20s.mp4" type="video/mp4">
+영상을 재생하려면 <a href="assets/videos/pendulum-real-0-20s.mp4">역진자 실제 제어 영상</a>을 열어주세요.
+</video>
+<figcaption>실제 장치 제어 (20초) · 레일 전체 이동 거리 34 cm<br>|x| &gt; 15 cm이면 중심 복귀 · |x| &lt; 2 cm이면 복귀 완료</figcaption>
+</figure></div>
+<ol class="flow" aria-label="제어 루프"><li>엔코더 피드백</li><li class="arrow" aria-hidden="true">→</li><li>1 ms 제어 연산</li><li class="arrow" aria-hidden="true">→</li><li>모터 전압 · PWM</li></ol>
+
+      </div>
+      <footer class="page-footer"><span>하승집 · Cart–Pole Control</span><span>07 / 25</span></footer>
+    </section>
+
+    <section class="page pend-visual" id="pendulum-swing-up" aria-labelledby="pendulum-swing-up-title">
+      <header class="page-header"><p class="eyebrow">Project 2</p><h2 id="pendulum-swing-up-title">왕복으로 기동하고, 에너지 제어로 세우기</h2></header>
+      <div class="content"><p class="section-label">Pump-up → Swing-up → LQR</p>
+<div class="pend-stages">
+<article><h3>Pump-up</h3><div class="pend-scene" aria-hidden="true"><div class="pend-track"></div><div class="pend-cart"><div class="pend-rod" style="transform:rotate(150deg)"></div><i></i><b></b></div></div><p>코사인파 전압으로<br>첫 흔들림 생성</p><span>막대가 수평에 도달하면 전환</span></article>
+<article><h3>Swing-up</h3><div class="pend-scene" aria-hidden="true"><div class="pend-track"></div><div class="pend-cart"><div class="pend-rod" style="transform:rotate(-65deg)"></div><i></i><b></b></div></div><p>에너지 오차를 이용해<br>직립까지 높이 확보</p><span>직립점 ±20° 안에서 전환</span></article>
+<article><h3>LQR</h3><div class="pend-scene" aria-hidden="true"><div class="pend-track"></div><div class="pend-cart"><div class="pend-rod" style="transform:rotate(0deg)"></div><i></i><b></b></div></div><p>네 상태를 피드백해<br>직립 균형 유지</p><span>위치 · 각도 · 속도 · 각속도</span></article>
+</div>
+<div class="pend-wave"><div><h4>최종 코드의 코사인파 전압</h4><p class="pump-equation"><var>u</var>(t) = <var>V</var>(t) cos[2π <var>f</var><sub>s</sub>(t) t]</p><p class="pump-parameters">V(t) = max(2.0, 3.2 − 0.2t)<br>f<sub>s</sub>(t) = max(0.8, 1.0 − 0.05t)</p><p class="pump-units">t는 펌프업 누적시간(s) · u는 전압(V) · f<sub>s</sub>는 주파수 설정값(Hz)</p></div><canvas id="pendulum-pump-wave" width="950" height="140" role="img" aria-label="최종 코드의 코사인파 전압 명령 개념도. 시간이 지나며 진폭이 작아집니다."></canvas></div>
+<p class="pend-bottom-note">스윙업 단독의 레일 충돌과 펌프업 단독의 상승 한계를 확인해 두 방식을 연결했습니다.</p>
+
+      </div>
+      <footer class="page-footer"><span>하승집 · Cart–Pole Control</span><span>08 / 25</span></footer>
+    </section>
+
+    <section class="page pend-visual" id="pendulum-tuning" aria-labelledby="pendulum-tuning-title">
+      <header class="page-header"><p class="eyebrow">Project 2</p><h2 id="pendulum-tuning-title">직립 전환과 외란 응답을 실물에서 확인</h2></header>
+      <div class="content"><p class="section-label">결과보고서의 실측 각도 채널</p>
+<div class="pend-response-pair">
+<figure><h4>스윙업 → 직립 제어</h4><div class="pend-angle-crop"><img src="assets/images/pendulum-lqr-response.jpg" alt="실측 각도. 진동하던 막대 각도가 약 -3.14 rad 근처로 수렴하는 그래프"></div><figcaption>진동하던 막대가 직립 각도 부근에 정착</figcaption></figure>
+<figure><h4>손으로 충격을 준 뒤의 응답</h4><div class="pend-angle-crop"><img src="assets/images/pendulum-disturbance-response.jpg" alt="실측 각도. 충격 후에도 직립 각도 부근에서 각도가 변동하는 그래프"></div><figcaption>외란을 가하며 직립 상태의 응답을 관찰</figcaption></figure>
+</div>
+<p class="pend-plot-note">원본의 첫 번째 채널을 표시 · 세로축 각도(rad), 가로축 시간(s) · −π와 +π는 같은 직립 자세</p>
+
+      </div>
+      <footer class="page-footer"><span>하승집 · Cart–Pole Control</span><span>09 / 25</span></footer>
+    </section>
+
+    <!-- 10–14. DDPG: 비교 제어기 명칭은 사용자 확인(2026-11-20)에 따라 PID로 통일. -->
+    <section class="page" id="ddpg-overview" aria-labelledby="ddpg-title">
+      <header class="page-header"><p class="eyebrow">Project 3</p><h2 id="ddpg-title">RL-based DC-DC Buck Converter Control (DDPG)</h2></header>
+      <div class="content"><p class="section-label">프로젝트 개요</p>
+        <div class="columns wide-text">
+          <div class="stack compact">
+            <div><h4>역할</h4><ul><li>강화학습 기반 제어 시스템 설계 및 논문 재현 수행</li><li>Reward Function 개선 및 성능 검증</li></ul></div>
+            <div><h4>핵심 목표</h4><ul><li>기존 PID Controller의 정상상태 오차 문제 개선</li><li>DDPG 기반 Buck Converter 제어 성능 검증</li><li>논문 수준 제어 성능 재현 및 개선</li></ul></div>
+            <div><h4>사용 기술</h4><p class="tech">MATLAB / Simulink / Reinforcement Learning (DDPG) /<br>Control Engineering / PID Theory</p></div>
+          </div>
+          <figure><img src="assets/images/ddpg-simulink.png" alt="강화학습 에이전트와 전력 회로가 연결된 Simulink 제어 모델"><figcaption>강화학습 기반 제어 시스템 모델</figcaption></figure>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · DDPG Buck Converter</span><span>10 / 25</span></footer>
+    </section>
+
+    <section class="page" id="ddpg-system" aria-labelledby="ddpg-system-title">
+      <header class="page-header"><p class="eyebrow">Project 3</p><h2 id="ddpg-system-title">RL-based DC-DC Buck Converter Control (DDPG)</h2></header>
+      <div class="content"><p class="section-label">주요 내용 · 제어 흐름</p>
+        <div class="flow-block">
+          <ol class="flow" aria-label="제어 흐름"><li>State</li><li class="arrow" aria-hidden="true">→</li><li>DDPG Agent</li><li class="arrow" aria-hidden="true">→</li><li>Duty Control</li><li class="arrow" aria-hidden="true">→</li><li>Buck Converter</li><li class="arrow" aria-hidden="true">→</li><li>Voltage Feedback</li></ol>
+          <ul class="large-list"><li>DDPG-based voltage control</li><li>PID controller baseline comparison</li><li>Reward engineering 적용</li></ul>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · DDPG Buck Converter</span><span>11 / 25</span></footer>
+    </section>
+
+    <section class="page" id="ddpg-reward" aria-labelledby="ddpg-reward-title">
+      <header class="page-header"><p class="eyebrow">Project 3</p><h2 id="ddpg-reward-title">RL-based DC-DC Buck Converter Control (DDPG)</h2></header>
+      <div class="content"><p class="section-label">주요 내용 · Reward Function 개선</p>
+        <div class="columns">
+          <div class="stack"><div><h4>기존</h4><p class="formula">Reward = voltage error<br>+ current</p></div><div><h4>개선</h4><p class="formula">Reward = integral penalty<br>+ derivative progress reward<br>+ current</p></div></div>
+          <div><h3>Troubleshooting</h3><table class="table-small"><thead><tr><th scope="col">Problem</th><th scope="col">Solution</th><th scope="col">Result</th></tr></thead><tbody>
+            <tr><td>Reward 미수렴</td><td>Integral penalty 추가</td><td>Local minima 탈출</td></tr><tr><td>Oscillation</td><td>Derivative reward 추가</td><td>Convergence 안정화</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · DDPG Buck Converter</span><span>12 / 25</span></footer>
+    </section>
+
+    <section class="page" id="ddpg-training" aria-labelledby="ddpg-training-title">
+      <header class="page-header"><p class="eyebrow">Project 3</p><h2 id="ddpg-training-title">RL-based DC-DC Buck Converter Control (DDPG)</h2></header>
+      <div class="content"><p class="section-label">성과 및 배운 점 · 학습 결과</p>
+        <div class="columns">
+          <div class="stack"><h3>Reward / Episode graph</h3><p>상위 20위 보상을 받은<br>에피소드로 검증</p></div>
+          <figure class="image-tall"><img src="assets/images/ddpg-training.png" alt="에피소드에 따른 보상과 평균 보상의 학습 곡선"><figcaption>에피소드별 보상 변화</figcaption></figure>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · DDPG Buck Converter</span><span>13 / 25</span></footer>
+    </section>
+
+    <section class="page" id="ddpg-comparison" aria-labelledby="ddpg-comparison-title">
+      <header class="page-header"><p class="eyebrow">Project 3</p><h2 id="ddpg-comparison-title">RL-based DC-DC Buck Converter Control (DDPG)</h2></header>
+      <div class="content"><p class="section-label">DDPG / PID 비교 · 전체 시험 구간</p>
+        <p>교수님이 제시한 시험 순서에 따라 기준 전압과 부하를 바꾸면서, 두 제어기의 출력 전압과 인덕터 전류를 연속으로 기록했습니다.</p>
+        <div class="comparison">
+          <figure><img src="assets/images/ddpg-response.png" alt="DDPG 제어기의 기준 전압 변화에 대한 출력 전압 및 전류 응답"><figcaption>DDPG</figcaption></figure>
+          <figure><img src="assets/images/pid-response.png" alt="PID 제어기의 기준 전압 변화에 대한 출력 전압 및 전류 응답"><figcaption>PID</figcaption></figure>
+        </div>
+        <p class="result-line">모든 시험 전환 구간에서 DDPG 전압 정착시간 &lt; 0.5 s · 정상상태 전압 오차 &lt; 0.5 V</p>
+        <p class="tech"><a href="https://github.com/joshuaha0702/RLIM_DC_CD/blob/main/README.md">무부하·500 W 부하 조건별 응답 그래프와 측정값 (GitHub)</a></p>
+      </div>
+      <footer class="page-footer"><span>하승집 · DDPG Buck Converter</span><span>14 / 25</span></footer>
+    </section>
+
+    <!-- 15–18. FPGA MLP -->
+    <section class="page" id="fpga-overview" aria-labelledby="fpga-title">
+      <header class="page-header"><p class="eyebrow">Project 4</p><h2 id="fpga-title">FPGA 기반 MLP 가속기: 리소스 최적화 설계</h2></header>
+      <div class="content"><p class="section-label">프로젝트 개요</p>
+        <div class="columns">
+          <div class="stack compact">
+            <div>
+              <h4>담당 설계 · Recursive 가속기</h4>
+              <p>3인 팀에서 하나의 연산 유닛(PU)을 여러 MLP 층이 재사용하는 구조를 설계하고 Verilog로 단독 구현했습니다. 팀의 Streamline 방식에는 아이디어를 제안했습니다.</p>
+            </div>
+            <div>
+              <h4>타이밍 개선</h4>
+              <p>인덱싱 경로를 파이프라인 단계로 분리했습니다.</p>
+              <p class="metric">WNS −1.527 ns → +0.621 ns</p>
+            </div>
+            <div>
+              <h4>프로젝트 목표</h4>
+              <p>28 × 28 MNIST 손글씨를 숫자 0~9로 분류하는 MLP 연산을 FPGA에서 가속하는 것이 목표였습니다.</p>
+            </div>
+            <p class="tech">2025.05 ~ 2025.06 · Verilog HDL / Vivado / FPGA Board</p>
+          </div>
+          <figure><img src="assets/images/fpga-system.png" alt="MATLAB, ZYNQ 프로세서, BRAM 컨트롤러, MLP 가속기와 출력 버퍼의 전체 구성도"><figcaption>MLP 가속기 전체 시스템 구성</figcaption></figure>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · FPGA MLP Accelerator</span><span>15 / 25</span></footer>
+    </section>
+
+    <section class="page" id="fpga-fsm" aria-labelledby="fpga-fsm-title">
+      <header class="page-header"><p class="eyebrow">Project 4</p><h2 id="fpga-fsm-title">FPGA 기반 MLP 가속기: 리소스 최적화 설계</h2></header>
+      <div class="content"><p class="section-label">주요 내용 · Recursive 아키텍처</p>
+        <div class="columns">
+          <figure><img src="assets/images/fpga-fsm.png" alt="IDLE부터 레이어 연산 및 종료 상태까지 연결된 가속기 FSM 구성도"><figcaption>FSM 기반 레이어 제어</figcaption></figure>
+          <div class="stack compact">
+            <div><h4>FSM</h4><ul><li>IDLE: 초기 상태</li><li>Layer: 입력값과 가중치값의 행렬 연산</li><li>End: 연산 유닛 초기화, 데이터 저장</li><li>Done: 모든 연산 종료</li></ul></div>
+            <ul><li>Single PU recursive structure</li><li>DSP / BRAM resource reuse</li><li>FSM-based layer control</li><li>Q8.8 fixed-point arithmetic</li></ul>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · FPGA MLP Accelerator</span><span>16 / 25</span></footer>
+    </section>
+
+    <section class="page" id="fpga-timing" aria-labelledby="fpga-timing-title">
+      <header class="page-header"><p class="eyebrow">Project 4</p><h2 id="fpga-timing-title">FPGA 기반 MLP 가속기: 리소스 최적화 설계</h2></header>
+      <div class="content"><p class="section-label">주요 내용 · Timing 개선</p>
+        <div class="columns">
+          <figure><img src="assets/images/fpga-timing.png" alt="Vivado의 배치·배선 화면과 타이밍 리포트"><figcaption>Vivado 구현 및 타이밍 분석</figcaption></figure>
+          <div><table><thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead><tbody><tr><td>WNS 발생</td><td>Indexing path pipeline 분리</td></tr><tr><td>Synchronization issue</td><td>Delayed write 적용</td></tr></tbody></table><p class="metric"><small>Worst Negative Slack</small>−1.527 ns → +0.621 ns</p></div>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · FPGA MLP Accelerator</span><span>17 / 25</span></footer>
+    </section>
+
+    <section class="page" id="fpga-results" aria-labelledby="fpga-results-title">
+      <header class="page-header"><p class="eyebrow">Project 4</p><h2 id="fpga-results-title">FPGA 기반 MLP 가속기: 리소스 최적화 설계</h2></header>
+      <div class="content"><p class="section-label">성과 및 배운 점</p>
+        <div class="columns">
+          <ul class="large-list"><li>Hardware-oriented optimization 경험</li><li>Timing-aware HDL 설계 역량 강화</li><li>Recursive architecture trade-off 이해</li></ul>
+          <figure><img src="assets/images/fpga-utilization.png" alt="FPGA 리소스 사용률: LUT 4%, LUTRAM 1%, FF 3%, BRAM 9%, DSP 2%, IO 3%, BUFG 3%"><figcaption>FPGA 리소스 사용률</figcaption></figure>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · FPGA MLP Accelerator</span><span>18 / 25</span></footer>
+    </section>
+
+    <!-- 19–20. CVAE 모델 구성 연구 -->
+    <section class="page cvae-page" id="cvae-overview" aria-labelledby="cvae-title">
+      <header class="page-header"><p class="eyebrow">Project 5</p><h2 id="cvae-title">CVAE 투자 연구 · 모델의 강점에 맞춰 역할 설계</h2></header>
+      <div class="content">
+        <p class="section-label">개인 연구 · AI와 구현하며 가설 수립·실험 비교·구조 개선</p>
+        <div class="cvae-origin">
+          <div><h4>처음의 질문</h4><p>기업 생애주기가<br>잠재공간에 나타날까?</p></div>
+          <span aria-hidden="true">→</span>
+          <div><h4>관찰과 전환</h4><p>GMM 네 상태에서 순환을 찾지 못함<br>시장 위험 표현의 활용으로 방향 전환</p></div>
+        </div>
+        <div class="cvae-roles" aria-label="실험에서 구분한 모델의 역할">
+          <article><h3>CVAE</h3><p>시장 상태·위험 표현</p><span>미래 경로·알파 예측 시도에서<br>위험 정보 활용으로 전환</span></article>
+          <article><h3>LightGBM</h3><p>종목 수익성 예측</p><span>AI 제안으로 도입<br>RL에 부족했던 알파 정보 제공</span></article>
+          <article><h3>선택·배분 모델</h3><p>투자 의사결정</p><span>입력 정보와 학습 부담을 검토하며<br>역할 분리와 단순화 실험</span></article>
+        </div>
+        <p class="cvae-lesson">각 모델이 표현하는 정보와 강점을 이해하고, 맡길 판단을 정했습니다.</p>
+        <p class="tech">Python / PyTorch / CVAE / GMM / LightGBM / PPO / Transformer</p>
+      </div>
+      <footer class="page-footer"><span>하승집 · CVAE &amp; Model Orchestration</span><span>19 / 25</span></footer>
+    </section>
+
+    <section class="page cvae-page" id="cvae-decisions" aria-labelledby="cvae-decisions-title">
+      <header class="page-header"><p class="eyebrow">Project 5</p><h2 id="cvae-decisions-title">실험 결과에 따라 나누고, 덜어내고, 보완하기</h2></header>
+      <div class="content">
+        <p class="section-label">모델 구성에서 내린 세 가지 판단</p>
+        <div class="cvae-decisions">
+          <article><h4>학습 부담 분리</h4><h3>선택과 비중 조절을 분리</h3><p>한 RL에 두 과제를 함께 맡기던 구조를 나누고,<br>지도학습 Transformer 선택기와 RL 비중기도 실험했습니다.</p></article>
+          <article><h4>효과를 확인하며 단순화</h4><h3>학습형 비중기 → 동일비중</h3><p>GBM 예측 오차의 부호 정확도는 약 50%.<br>당시 비교에서 동일비중을 넘지 못해 비중기를 덜어냈습니다.</p></article>
+          <article><h4>시장 전체 위험 대응</h4><h3>종목 제거 + 별도 현금 방패</h3><p>CVAE의 위험 표현에 맞춰 위험 종목을 거르는 방향을 시험하고,<br>시장 전체가 위험할 때 주식 노출을 줄일 장치를 추가했습니다.</p></article>
+        </div>
+        <div class="cvae-conclusion"><h3>하나의 완벽한 모델을 기대하던 데서,<br>모델별 강점을 배치하는 설계로</h3><p>한 번의 성공보다 반복 비교를 통해 구성 요소의 필요성을 판단했습니다.</p></div>
+        <p class="cvae-reference">설계 판단 중심의 회고 · 세부 실험은 병행·반복 진행 · <a href="https://github.com/joshuaha0702/c_vae/blob/main/RESEARCH_LOG.md">연구로그</a></p>
+      </div>
+      <footer class="page-footer"><span>하승집 · CVAE &amp; Model Orchestration</span><span>20 / 25</span></footer>
+    </section>
+
+    <!-- 21–23. 인턴 공고 추천 자동화 -->
+    <section class="page" id="scraper-overview" aria-labelledby="scraper-title">
+      <header class="page-header"><p class="eyebrow">Project 6</p><h2 id="scraper-title">AI-Integrated Internship Web Scraper</h2></header>
+      <div class="content"><p class="section-label">프로젝트 개요</p>
+        <div class="columns">
+          <div class="stack"><div><h4>목표</h4><p>인턴십 프로그램 자동화 추천 봇 개발</p></div><div><h4>사용 기술</h4><p class="tech">Docker / Python / Cloud API</p></div></div>
+          <ol class="flow vertical" aria-label="자동화 파이프라인"><li>Scraper</li><li class="arrow" aria-hidden="true">↓</li><li>LLM Prompt</li><li class="arrow" aria-hidden="true">↓</li><li>LLM API</li><li class="arrow" aria-hidden="true">↓</li><li>Discord Alert</li></ol>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · Internship Web Scraper</span><span>21 / 25</span></footer>
+    </section>
+
+    <section class="page" id="scraper-implementation" aria-labelledby="scraper-implementation-title">
+      <header class="page-header"><p class="eyebrow">Project 6</p><h2 id="scraper-implementation-title">AI-Integrated Internship Web Scraper</h2></header>
+      <div class="content"><p class="section-label">주요 내용</p>
+        <div class="flow-block"><ul class="large-list"><li>Selenium-based crawling</li><li>Prompt engineering pipeline</li><li>Automated Discord notification</li><li>Crontab automation</li></ul></div>
+      </div>
+      <footer class="page-footer"><span>하승집 · Internship Web Scraper</span><span>22 / 25</span></footer>
+    </section>
+
+    <section class="page" id="scraper-results" aria-labelledby="scraper-results-title">
+      <header class="page-header"><p class="eyebrow">Project 6</p><h2 id="scraper-results-title">AI-Integrated Internship Web Scraper</h2></header>
+      <div class="content"><p class="section-label">성과 및 경험</p>
+        <div class="columns">
+          <ul class="large-list"><li>Full automation pipeline 구축</li><li>AI-assisted architecture design 경험</li><li>Resource-aware engineering decision 경험</li></ul>
+          <table><thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead><tbody><tr><td>Local LLM bottleneck</td><td>Cloud API pivot</td></tr><tr><td>Environment inconsistency</td><td>Dockerization</td></tr></tbody></table>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · Internship Web Scraper</span><span>23 / 25</span></footer>
+    </section>
+
+    <!-- 24–25. 기타 개발 경험 -->
+    <section class="page" id="extra-overview" aria-labelledby="extra-title">
+      <header class="page-header"><p class="eyebrow">Extra</p><h2 id="extra-title">기타 개발 경험</h2></header>
+      <div class="content columns top">
+        <article class="extra-panel compact"><h3>C++ Project</h3><h4>3D Tic-Tac-Toe 게임 구현</h4><div class="stack">
+          <div><h4>내용</h4><p>단순 2D가 아닌 3 × 3 × 3 큐브 형태의 틱택토 게임 로직을 C++로 구현</p></div>
+          <div><h4>기술적 포인트</h4><p>클래스를 이용한 3차원 배열 관리, 다각도 승리 조건 체크 알고리즘 최적화</p></div>
+          <div><h4>의의</h4><p>복잡한 조건문을 효율적으로 구조화하는 논리적 사고력 함양</p></div>
+        </div></article>
+        <article class="extra-panel compact"><h3>Embedded Project</h3><h4>아두이노 공학용 계산기 제작</h4><div class="stack">
+          <div><h4>내용</h4><p>AVR 기반 MCU(아두이노)를 활용하여 사칙연산 및 공학 함수 계산기 하드웨어 제작</p></div>
+          <div><h4>기술적 포인트</h4><p>LCD 디스플레이 제어, 키패드 입력 인터럽트 처리, 스택(Stack) 자료구조를 활용한 연산자 우선순위 처리</p></div>
+          <div><h4>의의</h4><p>하드웨어와 소프트웨어의 인터페이싱(Interfacing) 기초 확립</p></div>
+        </div></article>
+      </div>
+      <footer class="page-footer"><span>하승집 · Extra Projects</span><span>24 / 25</span></footer>
+    </section>
+
+    <section class="page" id="extra-samples" aria-labelledby="extra-samples-title">
+      <header class="page-header"><p class="eyebrow">Extra</p><h2 id="extra-samples-title">기타 개발 경험</h2></header>
+      <div class="content"><p class="section-label">구현 결과</p>
+        <div class="columns samples">
+          <figure><img src="assets/images/tic-tac-toe.png" alt="C++ 3D 틱택토의 콘솔 보드와 좌표 입력 화면"><figcaption>3D Tic-Tac-Toe</figcaption></figure>
+          <figure><img src="assets/images/arduino-calculator.png" alt="LCD와 키패드로 구성된 아두이노 공학용 계산기 실물"><figcaption>아두이노 공학용 계산기</figcaption></figure>
+        </div>
+      </div>
+      <footer class="page-footer"><span>하승집 · Extra Projects</span><span>25 / 25</span></footer>
+    </section>
+  </main>
+  <script>
+    // Navigate by page while leaving video controls and other interactive elements usable.
+    const portfolioPages = [...document.querySelectorAll('main > .page')];
+    let presenting = false;
+    let presentationIndex = 0;
+    const presentationControls = document.querySelector('.presentation-controls');
+    const startPresentationButton = document.getElementById('start-presentation');
+    function nearestPageIndex() {
+      let nearest = 0;
+      let distance = Infinity;
+      portfolioPages.forEach((page, index) => {
+        const rect = page.getBoundingClientRect();
+        const current = Math.abs(rect.top + rect.height / 2 - innerHeight / 2);
+        if (current < distance) { nearest = index; distance = current; }
+      });
+      return nearest;
+    }
+    function fitPresentation() {
+      if (!presenting) return;
+      const page = portfolioPages[presentationIndex];
+      const scale = Math.min(innerWidth / page.offsetWidth, innerHeight / page.offsetHeight);
+      document.documentElement.style.setProperty('--presentation-scale', scale);
+    }
+    function showPresentationPage(index) {
+      presentationIndex = Math.max(0, Math.min(portfolioPages.length - 1, index));
+      portfolioPages.forEach((page, i) => {
+        const active = i === presentationIndex;
+        page.classList.toggle('presentation-active', active);
+        page.inert = !active;
+        page.querySelectorAll('video').forEach((video) => {
+          if (!active) video.pause();
+          else if (video.autoplay && video.muted) video.play().catch(() => {});
+        });
+      });
+      document.getElementById('presentation-position').textContent = `${presentationIndex + 1} / ${portfolioPages.length}`;
+      document.getElementById('previous-slide').disabled = presentationIndex === 0;
+      document.getElementById('next-slide').disabled = presentationIndex === portfolioPages.length - 1;
+      fitPresentation();
+    }
+    function endPresentation() {
+      if (!presenting) return;
+      presenting = false;
+      document.body.classList.remove('presenting');
+      presentationControls.hidden = true;
+      portfolioPages.forEach((page) => { page.inert = false; page.classList.remove('presentation-active'); });
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      portfolioPages[presentationIndex].scrollIntoView({ block: 'center', behavior: 'instant' });
+      startPresentationButton.focus({ preventScroll: true });
+    }
+    startPresentationButton.addEventListener('click', async () => {
+      presentationIndex = nearestPageIndex();
+      presenting = true;
+      document.body.classList.add('presenting');
+      presentationControls.hidden = false;
+      startPresentationButton.blur();
+      showPresentationPage(presentationIndex);
+      // Keep the fitted single-page view usable if native fullscreen is unavailable.
+      try { await document.documentElement.requestFullscreen(); } catch (_) {}
+      fitPresentation();
+    });
+    document.getElementById('previous-slide').addEventListener('click', (event) => { showPresentationPage(presentationIndex - 1); event.currentTarget.blur(); });
+    document.getElementById('next-slide').addEventListener('click', (event) => { showPresentationPage(presentationIndex + 1); event.currentTarget.blur(); });
+    document.getElementById('exit-presentation').addEventListener('click', endPresentation);
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && presenting) endPresentation();
+      else fitPresentation();
+    });
+    window.addEventListener('resize', fitPresentation);
+    window.addEventListener('beforeprint', endPresentation);
+    document.addEventListener('keydown', (event) => {
+      if (presenting && event.key === 'Escape') { event.preventDefault(); endPresentation(); return; }
+      if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest('input, textarea, select, button, a, video, audio, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="slider"]')) return;
+
+      let direction;
+      if (event.key === ' ' || event.code === 'Space') direction = event.shiftKey ? -1 : 1;
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') direction = 1;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') direction = -1;
+      else return;
+
+      event.preventDefault();
+      if (event.repeat) return;
+      if (presenting) { showPresentationPage(presentationIndex + direction); return; }
+      const viewportCenter = window.innerHeight / 2;
+      let currentIndex = 0;
+      let closestDistance = Infinity;
+      portfolioPages.forEach((page, index) => {
+        const rect = page.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - viewportCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          currentIndex = index;
+        }
+      });
+      const nextIndex = Math.max(0, Math.min(portfolioPages.length - 1, currentIndex + direction));
+      if (nextIndex === currentIndex) return;
+      const page = portfolioPages[nextIndex];
+      const top = window.scrollY + page.getBoundingClientRect().top - Math.max(0, (window.innerHeight - page.offsetHeight) / 2);
+      window.scrollTo({ top, behavior: 'instant' });
+    });
+
+    const pumpCanvas = document.getElementById('pendulum-pump-wave');
+    const pumpContext = pumpCanvas.getContext('2d');
+    pumpContext.strokeStyle = '#414646';
+    pumpContext.beginPath();
+    pumpContext.moveTo(0, 70);
+    pumpContext.lineTo(950, 70);
+    pumpContext.stroke();
+    pumpContext.strokeStyle = '#e4ec42';
+    pumpContext.lineWidth = 2.5;
+    pumpContext.beginPath();
+    for (let pixel = 0; pixel <= 950; pixel++) {
+      const time = pixel / 950 * 8;
+      const amplitude = Math.max(2, 3.2 - 0.2 * time);
+      const frequencySetting = Math.max(0.8, 1 - 0.05 * time);
+      const voltage = amplitude * Math.cos(2 * Math.PI * frequencySetting * time);
+      const y = 70 - voltage / 3.2 * 53;
+      if (pixel === 0) pumpContext.moveTo(pixel, y);
+      else pumpContext.lineTo(pixel, y);
+    }
+    pumpContext.stroke();
+  </script>
+</body>
+</html>
